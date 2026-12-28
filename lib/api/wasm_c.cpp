@@ -2856,6 +2856,9 @@ wasm::own<wasm::Ref> wasm::Ref::copy() const {
 }
 
 bool wasm::Ref::same(const wasm::Ref *that) const {
+  if (const auto *func = retrieve_funcinst(this)) {
+    return func == retrieve_funcinst(that);
+  }
   return static_cast<const wasm_ref_t *>(this)->inner ==
          static_cast<const wasm_ref_t *>(that)->inner;
 }

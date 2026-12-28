@@ -1523,6 +1523,8 @@ TEST(APIWasmCExampleTest, Table) {
   wasm_ref_t *r1 = wasm_table_get(table, 1);
   EXPECT_NE(nullptr, r1);
   if (r1) {
+    EXPECT_TRUE(wasm_ref_same(r1, wasm_func_as_ref(fn_f)));
+    EXPECT_FALSE(wasm_ref_same(r1, wasm_func_as_ref(fn_g)));
     wasm_ref_delete(r1);
   }
   // call_indirect(0, 0) traps (null slot); call_indirect(7, 1) returns 7;
@@ -1538,6 +1540,7 @@ TEST(APIWasmCExampleTest, Table) {
   wasm_ref_t *r0b = wasm_table_get(table, 0);
   EXPECT_NE(nullptr, r0b);
   if (r0b) {
+    EXPECT_TRUE(wasm_func_same(fn_g, wasm_ref_as_func(r0b)));
     wasm_ref_delete(r0b);
   }
   wasm_ref_t *r1b = wasm_table_get(table, 1);
